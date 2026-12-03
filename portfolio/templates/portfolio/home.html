@@ -1,0 +1,306 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abdul Hadi — Shopify &amp; Full-Stack Web Developer</title>
+    <meta name="description" content="Abdul Hadi builds responsive websites, custom Shopify experiences, and backend solutions with modern web technologies.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Abdul Hadi — Shopify &amp; Full-Stack Web Developer">
+    <meta property="og:description" content="Responsive websites, custom Shopify experiences, and useful backend solutions.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Abdul Hadi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Abdul Hadi — Shopify &amp; Full-Stack Web Developer">
+    <meta name="twitter:description" content="Responsive websites, custom Shopify experiences, and useful backend solutions.">
+    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="{% static 'portfolio/js/site.js' %}" defer></script>
+    <meta name="theme-color" content="#214b35">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Hadi home">
+          <span class="brand-mark" aria-hidden="true">H</span><span>{{ profile.short_name }}</span>
+        </a>
+        <div class="nav-links" data-open="false" id="primary-navigation">
+          {% for item in nav_items %}
+            <a href="#{{ item.href }}">{{ item.label }}</a>
+          {% endfor %}
+        </div>
+        <a class="nav-contact" href="#contact">Contact Me <span class="icon-arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-testid="button-mobile-menu">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hello"><span class="hello-dot" aria-hidden="true"></span>Hello there! I'm available for new projects</div>
+            <h1 id="hero-title">I'm <span class="name">Abdul Hadi,</span><br><span class="outline">Shopify &amp; Web</span><br>Developer.</h1>
+            <p class="hero-description">{{ profile.description }}</p>
+            <div class="hero-actions">
+              <a href="#projects" class="primary-btn">View My Projects <span class="icon-arrow" aria-hidden="true">↗</span></a>
+              <a href="#contact" class="secondary-btn">Hire Me <span class="icon-arrow" aria-hidden="true">↘</span></a>
+            </div>
+            <div class="hero-note">{{ profile.headline }}</div>
+          </div>
+          <div class="hero-stage" aria-label="Abstract developer-themed illustration with a code editor, not a personal photograph" role="img">
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="code-window" aria-hidden="true">
+              <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>storefront.liquid</span><span>•••</span></div>
+              <div class="code-lines">
+                <div><span class="code-muted">{% templatetag openblock %}</span><span class="code-yellow">assign</span> craft = true <span class="code-muted">{% templatetag closeblock %}</span></div>
+                <div class="indent"><span class="code-muted">{% templatetag openvariable %}</span><span class="code-green">section.settings.heading</span><span class="code-muted">{% templatetag closevariable %}</span></div>
+                <div class="code-muted">{% templatetag openblock %} for product in collection.products {% templatetag closeblock %}</div>
+                <div class="indent">&lt;article class="product-card"&gt;</div>
+                <div class="indent"><span class="code-yellow">&lt;h2&gt;</span>Thoughtfully built<span class="code-yellow">&lt;/h2&gt;</span></div>
+                <div class="indent">&lt;/article&gt;</div>
+                <div class="code-muted">{% templatetag openblock %} endfor {% templatetag closeblock %}</div>
+                <div><span class="code-green">return</span> <span class="code-yellow">"better shopping"</span></div>
+              </div>
+              <div class="code-foot"><span>●&nbsp; ready to build</span><span>UTF-8&nbsp; · &nbsp;Liquid</span></div>
+            </div>
+            <div class="float-label one"><span aria-hidden="true">▣</span> Shopify Developer</div>
+            <div class="float-label two"><span aria-hidden="true">&lt;/&gt;</span> Frontend Developer</div>
+            <div class="float-label three"><span aria-hidden="true">▤</span> Python &amp; Django</div>
+            <span class="hero-spark" aria-hidden="true">✳</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Skills: Shopify, HTML and CSS, JavaScript, Python, Django, Klaviyo, API integrations">
+        <div class="marquee-track" aria-hidden="true">
+          {% for copy in "12" %}
+            <div class="marquee-group">
+              <span>SHOPIFY <b>✳</b></span><span>HTML &amp; CSS <b>✳</b></span><span>JAVASCRIPT <b>✳</b></span><span>PYTHON <b>✳</b></span><span>DJANGO <b>✳</b></span><span>KLAVIYO <b>✳</b></span><span>API INTEGRATIONS <b>✳</b></span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <section class="services wrap reveal" id="services" aria-labelledby="services-title">
+        <div class="section-head">
+          <div><span class="eyebrow">Services</span><h2 class="section-title" id="services-title">What I Can <span class="highlight">Build</span> For You</h2></div>
+          <p class="section-intro">From storefront details to backend foundations, I bring the pieces together into useful, responsive experiences.</p>
+        </div>
+        <div class="service-grid">
+          {% for service in services %}
+            <article class="service-card" data-testid="card-service-{{ forloop.counter0 }}">
+              <div class="service-icon" aria-hidden="true">
+                {% if service.icon == "shop" %}▣{% elif service.icon == "server" %}▤{% else %}&lt;/&gt;{% endif %}
+              </div>
+              <h3>{{ service.title }}</h3><p>{{ service.description }}</p>
+              <a href="#contact">Learn more <span class="icon-arrow" aria-hidden="true">→</span></a>
+            </article>
+          {% endfor %}
+        </div>
+        <div class="service-all"><a href="#contact" class="secondary-btn">View All Services <span class="icon-arrow" aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="about reveal" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div class="about-art" role="img" aria-label="Abstract code brackets and developer-themed design">
+            <div class="about-disc" aria-hidden="true"></div>
+            <span class="about-tag tag-one">build / iterate</span>
+            <span class="about-tag tag-two">Shopify · Django</span>
+            <div class="about-code" aria-hidden="true">function solve(idea) {<br>&nbsp;&nbsp;return useful(idea);<br>}</div>
+          </div>
+          <div class="about-content">
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title" id="about-title">Who is <span class="highlight">Abdul Hadi?</span></h2>
+            <p class="about-copy">{{ profile.about }}</p>
+            <div class="profile-list" aria-label="Development focus">
+              {% for item in about_focus %}<div class="profile-item"><span>0{{ forloop.counter }}</span>{{ item }}</div>{% endfor %}
+            </div>
+            <a class="light-btn" href="#cv-note">CV not available yet <span class="icon-arrow" aria-hidden="true">↘</span></a>
+            <span class="cv-note" id="cv-note" tabindex="-1">CV file not provided. Add your own PDF at <code>{{ profile.cv_path }}</code> to make it available for download.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects wrap reveal" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div><span class="eyebrow">Selected Work</span><h2 class="section-title" id="projects-title">Projects I've <span class="highlight">Worked On</span></h2></div>
+          <div class="project-note">Selected projects and technologies.</div>
+        </div>
+        <div class="project-grid">
+          {% for project in projects %}
+            <article class="project-card" data-testid="card-project-{{ forloop.counter0 }}">
+              {% if project.status == "live" and project.project_url %}
+                <a class="project-preview-link" href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.title }} project">
+              {% elif project.status == "draft" %}
+                <button class="project-preview-trigger" type="button" aria-label="Open {{ project.title }} image gallery" aria-haspopup="dialog" aria-controls="project-gallery-{{ project.id }}">
+              {% endif %}
+              <div class="project-preview {{ project.preview_style }}{% if project.preview_media %} has-media{% endif %}" role="img" aria-label="Preview for {{ project.title }}">
+                {% if project.preview_media %}
+                  {% if project.preview_is_video %}
+                    <video class="project-preview-media" src="{{ project.preview_media.url }}" autoplay muted loop playsinline aria-hidden="true"></video>
+                  {% else %}
+                    <img class="project-preview-media" src="{{ project.preview_media.url }}" alt="" aria-hidden="true">
+                  {% endif %}
+                {% else %}
+                  <div class="preview-browser" aria-hidden="true">
+                    <div class="browser-top"><i></i><i></i><i></i></div>
+                    <div class="preview-content"><div class="preview-line wide"></div><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-boxes"><i></i><i></i><i></i></div></div>
+                  </div>
+                {% endif %}
+                <span class="preview-stamp">PROJECT / {{ forloop.counter }}</span>
+                <span class="project-status project-status-{{ project.status }}">{{ project.get_status_display }}</span>
+              </div>
+              {% if project.status == "live" and project.project_url %}
+                </a>
+              {% elif project.status == "draft" %}
+                </button>
+                <dialog class="project-gallery-dialog" id="project-gallery-{{ project.id }}" aria-label="{{ project.title }} image gallery">
+                  <div class="project-gallery-header">
+                    <h2>{{ project.title }} Gallery</h2>
+                    <button class="project-gallery-close" type="button" aria-label="Close image gallery">×</button>
+                  </div>
+                  {% with gallery_images=project.gallery_images.all %}
+                    {% if gallery_images %}
+                      <div class="project-gallery-viewer">
+                        <div class="project-gallery-stage">
+                          {% for gallery_image in gallery_images %}
+                            {% if forloop.first %}
+                              <button class="project-gallery-zoom" type="button" aria-label="Zoom in on {{ project.title }} image" aria-pressed="false" data-gallery-zoom>
+                                <img class="project-gallery-main-image" src="{{ gallery_image.image.url }}" alt="{{ project.title }} gallery image {{ forloop.counter }}" data-gallery-main-image>
+                              </button>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                        <div class="project-gallery-thumbnails" role="group" aria-label="{{ project.title }} gallery thumbnails">
+                          {% for gallery_image in gallery_images %}
+                            <button class="project-gallery-thumbnail{% if forloop.first %} is-active{% endif %}" type="button" aria-label="Show {{ project.title }} gallery image {{ forloop.counter }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" data-gallery-thumbnail data-image-url="{{ gallery_image.image.url }}" data-image-alt="{{ project.title }} gallery image {{ forloop.counter }}">
+                              <img src="{{ gallery_image.image.url }}" alt="" aria-hidden="true">
+                            </button>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% elif project.preview_media and not project.preview_is_video %}
+                      <div class="project-gallery-viewer">
+                        <div class="project-gallery-stage">
+                          <button class="project-gallery-zoom" type="button" aria-label="Zoom in on {{ project.title }} preview" aria-pressed="false" data-gallery-zoom>
+                            <img class="project-gallery-main-image" src="{{ project.preview_media.url }}" alt="{{ project.title }} preview" data-gallery-main-image>
+                          </button>
+                        </div>
+                      </div>
+                    {% else %}
+                      <p class="project-gallery-empty">No gallery images added yet.</p>
+                    {% endif %}
+                  {% endwith %}
+                </dialog>
+              {% endif %}
+              <div class="project-meta"><h3>{{ project.title }}</h3><span class="project-category">{{ project.category }}</span></div>
+              {% if project.summary %}<p class="project-desc">{{ project.summary }}</p>{% endif %}
+              <div class="tags">{% for technology in project.technology_tags %}<span class="tag">{{ technology }}</span>{% endfor %}</div>
+              <div class="project-actions">
+                {% if project.project_url %}
+                  <a class="text-action" href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">View project <span class="icon-arrow" aria-hidden="true">↗</span></a>
+                {% else %}
+                  <span class="project-category">No project link added</span>
+                {% endif %}
+              </div>
+            </article>
+          {% empty %}
+            <p class="project-empty">Projects will be added soon.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="skills reveal" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="skills-head">
+            <div><span class="eyebrow">My toolkit</span><h2 class="section-title" id="skills-title">Tools &amp; Technologies</h2></div>
+            <p>A practical set of tools for building and connecting thoughtful web experiences. No arbitrary scorecards—just the technologies I work with.</p>
+          </div>
+          <div class="skills-grid">
+            {% for skill in skills %}
+              <div class="skill-tile" data-testid="skill-{{ skill.name|slugify }}">
+                {% if skill.icon_image %}
+                  <img class="skill-mark skill-image" src="{{ skill.icon_image.url }}" alt="" aria-hidden="true">
+                {% elif skill.icon_markup %}
+                  <span class="skill-mark">{{ skill.icon_markup }}</span>
+                {% else %}
+                  <span class="skill-mark" aria-hidden="true">{{ skill.icon }}</span>
+                {% endif %}
+                <span class="skill-name">{{ skill.name }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="contact wrap reveal" id="contact" aria-labelledby="contact-title">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <span class="eyebrow">Let's talk</span>
+            <h2 id="contact-title">Have a Project in Mind?</h2>
+            <p>Let's discuss how I can help bring your next digital project to life.</p>
+            <div class="social-list" aria-label="Contact and social profile placeholders">
+              <div class="social-item"><span aria-hidden="true">✉</span><span>{{ profile.contact_email }}</span></div>
+              {% for social in profile.socials %}
+                <a class="social-item" href="{{ social.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span>{{ social.name }}<span>{{ social.note }}</span></a>
+              {% endfor %}
+            </div>
+          </div>
+          <form class="contact-form" method="post" action="#contact" novalidate>
+            {% csrf_token %}
+            <div class="form-row">
+              <div class="field">
+                <label for="{{ form.name.id_for_label }}">Name</label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+              </div>
+              <div class="field">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+              </div>
+            </div>
+            <div class="field">
+              <label for="{{ form.subject.id_for_label }}">Subject</label>
+              {{ form.subject }}
+              {% for error in form.subject.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="field">
+              <label for="{{ form.message.id_for_label }}">Message</label>
+              {{ form.message }}
+              {% for error in form.message.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+            {% for error in form.non_field_errors %}<p class="form-error" role="alert">{{ error }}</p>{% endfor %}
+            {% if messages %}{% for message in messages %}<p class="form-status {{ message.tags }}" role="status" aria-live="polite">{{ message }}</p>{% endfor %}{% else %}<p class="form-status" role="status" aria-live="polite"></p>{% endif %}
+            <button class="primary-btn submit-btn" type="submit" data-testid="button-submit-contact">Send Message <span aria-hidden="true">➤</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">H</span><span>{{ profile.short_name }}</span></a>
+            <p class="footer-brand-copy">{{ profile.title }}. Building considered storefronts, responsive interfaces, and useful web tools.</p>
+            <nav class="footer-socials" aria-label="Social links">
+              {% for social in profile.socials %}<a href="{{ social.url }}" target="_blank" rel="noreferrer">{{ social.name }}</a>{% endfor %}
+            </nav>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            {% for item in nav_items %}<a href="#{{ item.href }}">{{ item.label }}</a>{% endfor %}
+          </nav>
+        </div>
+        <div class="footer-bottom"><span>© {% now "Y" %} Abdul Hadi. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </body>
+</html>
