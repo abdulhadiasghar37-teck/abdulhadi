@@ -128,16 +128,7 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 if ON_VERCEL:
-    STORAGES = {
-        "default": {
-            "BACKEND": "storages.backends.s3.S3Storage",
-            "OPTIONS": {
-                "bucket_name": os.environ.get("AWS_STORAGE_BUCKET_NAME"),
-                "region_name": os.environ.get("AWS_S3_REGION_NAME"),
-                "file_overwrite": False,
-            },
-        },
-        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
-    }
+    STATICFILES_DIRS += [("media", MEDIA_ROOT)]
+    MEDIA_URL = f"{STATIC_URL}media/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

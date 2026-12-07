@@ -36,6 +36,7 @@ video (JPG, PNG, GIF, WebP, MP4, or WebM) to display it in the project card.
 Choose **Live** and add a project link to make any project's preview open that
 link. Choose **Draft** to open a gallery popup instead. Add gallery images in
 the project's **Gallery images** section in the admin panel.
+
 ## Deploy to Vercel
 
 Import this repository with the Django framework preset and use the repository
@@ -52,9 +53,6 @@ Set these environment variables for each Vercel environment you deploy to.
 | `DJANGO_SECRET_KEY` | A unique, randomly generated Django secret |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated custom hostnames, without schemes |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated HTTPS origins that are allowed to submit requests |
-| `AWS_STORAGE_BUCKET_NAME` | Private S3 bucket for project previews, galleries, and skill icons |
-| `AWS_S3_REGION_NAME` | Region of the media bucket |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials with access to read and write the media bucket |
 
 Keep Vercel's system environment variables enabled so Django can allow the
 generated deployment and branch domains automatically. Point Preview's Neon
@@ -63,12 +61,17 @@ The app uses the pooled URL at runtime, and the build hook selects the direct
 URL for migrations. With both database URLs unset and Vercel disabled, Django
 uses the local `db.sqlite3` file.
 
-Media uses filesystem storage under `media/` locally. On Vercel, Django stores
-uploads in S3 and generates signed read URLs. To keep existing images and
-videos visible, copy the contents of the existing `media/` directory into the
-bucket with the same relative paths. For example,
-`media/projects/previews/image.png` becomes `projects/previews/image.png` in S3.
-Production uploads require the bucket and credentials.
+Local admin uploads are stored under `media/` and served at `/media/`. Vercel
+collects the repository's committed media alongside static assets and serves it
+at `/static/media/` on its CDN. Keep each file's path relative to `media/`
+the same as the path stored in the database. For example, a project preview
+stored as `projects/previews/image.png` is served at
+`/static/media/projects/previews/image.png`.
+
+The admin displays existing media fields as read-only on Vercel. To add or
+replace media, upload it locally, commit the files under `media/`, and
+redeploy. Set up the corresponding database records with paths relative to
+`media/`, as in the data transfer below.
 
 Schema migrations create tables. If your existing projects, skills, or contact
 messages are stored in a local SQLite database, export those rows with
