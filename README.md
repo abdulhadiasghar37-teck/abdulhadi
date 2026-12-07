@@ -43,6 +43,8 @@ Import this repository with the Django framework preset and use the repository
 root as the project root. Leave the Build Command and Output Directory at their
 defaults. Vercel runs the migration hook in `pyproject.toml` and collects
 `/static/` assets, including the Django admin assets, for its CDN.
+Keep the dependencies in `pyproject.toml` (Vercel) and `requirements.txt`
+(local pip installs) in sync.
 
 Set these environment variables for each Vercel environment you deploy to.
 
