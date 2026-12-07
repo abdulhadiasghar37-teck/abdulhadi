@@ -1,19 +1,47 @@
 import os
 from pathlib import Path
 
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+ON_VERCEL = os.environ.get("VERCEL") == "1"
 
-SECRET_KEY = os.environ.get(
+
+def env_list(name, default=""):
+    return [value.strip() for value in os.environ.get(name, default).split(",") if value.strip()]
+
+
+def required_env(name):
+    value = os.environ.get(name)
+    if not value:
+        raise ImproperlyConfigured(f"{name} must be set on Vercel.")
+    return value
+
+
+SECRET_KEY = required_env("DJANGO_SECRET_KEY") if ON_VERCEL else os.environ.get(
     "DJANGO_SECRET_KEY",
     "django-insecure-local-development-key-change-before-deployment",
 )
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if host.strip()
-]
+DEBUG = not ON_VERCEL and os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "" if ON_VERCEL else "127.0.0.1,localhost")
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+if ON_VERCEL:
+    vercel_domains = ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL")
+    for name in vercel_domains:
+        if name == "VERCEL_PROJECT_PRODUCTION_URL" and os.environ.get("VERCEL_ENV") != "production":
+            continue
+        if host := os.environ.get(name):
+            ALLOWED_HOSTS.append(host)
+            CSRF_TRUSTED_ORIGINS.append(f"https://{host}")
+
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -62,6 +90,25 @@ DATABASES = {
     }
 }
 
+using_direct_database = os.environ.get("DJANGO_USE_UNPOOLED_DB") == "1"
+database_env = "DATABASE_URL_UNPOOLED" if using_direct_database else "DATABASE_URL"
+database_url = required_env(database_env) if ON_VERCEL else os.environ.get(database_env)
+if using_direct_database and not database_url:
+    raise ImproperlyConfigured("DATABASE_URL_UNPOOLED must be set for direct migrations.")
+if database_url:
+    if not database_url.startswith(("postgres://", "postgresql://")):
+        raise ImproperlyConfigured(f"{database_env} must be a PostgreSQL URL.")
+    database = dj_database_url.parse(
+        database_url,
+        conn_max_age=0,
+        disable_server_side_cursors=not using_direct_database,
+    )
+    if ON_VERCEL:
+        sslmode = database.setdefault("OPTIONS", {}).setdefault("sslmode", "require")
+        if sslmode not in ("require", "verify-ca", "verify-full"):
+            raise ImproperlyConfigured(f"{database_env} must require PostgreSQL TLS.")
+    DATABASES["default"] = database
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -74,10 +121,22 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+if ON_VERCEL:
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "bucket_name": os.environ.get("AWS_STORAGE_BUCKET_NAME"),
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
