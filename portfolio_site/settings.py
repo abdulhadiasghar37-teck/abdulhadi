@@ -133,6 +133,7 @@ if ON_VERCEL:
             "BACKEND": "storages.backends.s3.S3Storage",
             "OPTIONS": {
                 "bucket_name": os.environ.get("AWS_STORAGE_BUCKET_NAME"),
+                "region_name": os.environ.get("AWS_S3_REGION_NAME"),
                 "file_overwrite": False,
             },
         },
